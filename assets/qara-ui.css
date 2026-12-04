@@ -131,4 +131,20 @@ a{color:var(--link)}
 /* motion: lift + draw underline, calm by request */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:720px){h1,.comp-head h1{font-size:clamp(30px,9vw,44px)}.card-h{padding:12px 14px}.card-b{padding:12px 14px 14px}}
-@media (min-width:901px){.gnav-links{display:flex!important;gap:4px;margin-left:28px}.burger{display:none}}
+@media (min-width:901px){header.gnav .gnav-in .gnav-links{display:flex!important;gap:4px;margin-left:28px}header.gnav .burger{display:none}}
+
+/* image sizing (logos/crests must never grow to container width) */
+img{max-width:100%}
+.comp-head img{width:22px;height:22px;object-fit:contain}
+.mrow .crest{width:26px;height:26px;object-fit:contain}
+.hero .crest.lg,.hero img.lg{width:96px;height:96px;object-fit:contain}
+.qchips img{width:26px;height:26px;object-fit:contain}
+.sr-item img,.flyout a img{width:24px;height:24px;object-fit:contain;margin-right:8px;vertical-align:middle}
+.localnav .crest,.card-h .crest{width:24px;height:24px;object-fit:contain}
+.seg button img{width:22px;height:22px;object-fit:contain}
+.seg button.on img,.seg .on img{filter:brightness(0) invert(1)}
+html[data-theme="dark"] .seg button.on img,html[data-theme="dark"] .seg .on img{filter:brightness(0)}
+html[data-theme="dark"] img[src$="logos/nl.svg"]{filter:brightness(0) invert(1)}
+img.crest[data-o]{opacity:0;transition:opacity .45s ease}
+img.crest[data-o].ld{opacity:1}
+@media (max-width:720px){.mrow .crest{width:22px;height:22px}.hero .crest.lg,.hero img.lg{width:64px;height:64px}}
