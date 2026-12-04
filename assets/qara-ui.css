@@ -734,9 +734,6 @@ header.gnav .gnav-links a.active{background:var(--text);color:var(--bg)}
 @media (min-width:1100px){.gnav-lg{display:flex}}
 
 /* ===== v3.3 ===== */
-/* chronicle: text only, no stickers */
-.tl-ic{display:none!important}
-.tl-row .ev small{display:block;color:var(--text-3)}
 /* tables/lists: a row highlights as ONE piece, never cell by cell */
 .tbl tbody tr:hover>*,.tbl tbody tr:hover td:first-child,.tbl tbody tr:hover td{background:var(--fill-2)!important}
 .tbl tbody tr>*{transition:none}

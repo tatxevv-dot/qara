@@ -941,7 +941,7 @@ function matchStats({ m, H, A, evs }, box) {
   if (evs?.some((e) => e.raw?.x != null)) matchShots({ m, evs, H, A }, $("#shotsbox"));
 }
 function matchComm({ m, evs }, box) {
-  const T = { goal: "⚽ Гол!", penalty_goal: "⚽ Гол с пенальти!", own_goal: "⚽ Автогол", yellow: "🟨 Жёлтая карточка", red: "🟥 Красная карточка", sub: "🔁 Замена", penalty_missed: "Пенальти не реализован", var: "VAR", shot_on: "Удар в створ", shot_off: "Удар мимо", shot_blocked: "Удар заблокирован", woodwork: "Штанга/перекладина" };
+  const T = { goal: "Гол!", penalty_goal: "Гол с пенальти!", own_goal: "Автогол", yellow: "Жёлтая карточка", red: "Красная карточка", sub: "Замена", penalty_missed: "Пенальти не реализован", var: "VAR", shot_on: "Удар в створ", shot_off: "Удар мимо", shot_blocked: "Удар заблокирован", woodwork: "Штанга/перекладина" };
   const key = new Set(["goal", "penalty_goal", "own_goal", "yellow", "red", "penalty_missed", "var"]);
   let only = false;
   const draw = () => {
