@@ -732,9 +732,34 @@ header.gnav .gnav-links a.active{background:var(--text);color:var(--bg)}
 .gnav-lg a:hover{background:var(--fill-2);transform:translateY(-1px)}
 .gnav-lg img{width:22px;height:22px;object-fit:contain}
 @media (min-width:1100px){.gnav-lg{display:flex}}
-@media (min-width:901px){
-  .cols>*{position:sticky;top:64px;max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:2px}
-  .cols>*::-webkit-scrollbar{width:6px}
-  .cols>*::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
-  .side{top:64px}
-}
+
+/* ===== v3.3 ===== */
+/* chronicle: text only, no stickers */
+.tl-ic{display:none!important}
+.tl-row .ev small{display:block;color:var(--text-3)}
+/* tables/lists: a row highlights as ONE piece, never cell by cell */
+.tbl tbody tr:hover>*,.tbl tbody tr:hover td:first-child,.tbl tbody tr:hover td{background:var(--fill-2)!important}
+.tbl tbody tr>*{transition:none}
+/* logos: always visible, never white-on-white / dark-on-dark */
+.seg button.on img,.seg .on img,.seg button img{filter:none!important}
+html[data-theme="dark"] img[src$="logos/nl.svg"]{filter:none}
+html[data-theme="dark"] :is(img[src*="assets/logos/"],img[src*="leaguelogos"]):not(.hr-card *){background:#fff;border-radius:6px;box-sizing:border-box;padding:2px}
+html[data-theme="dark"] .seg button{background:transparent}
+.seg button.on{background:var(--bg-elev)!important;color:var(--text)!important}
+/* flyout (burger) — quiet line icons */
+.flyout .small a{display:flex;align-items:center;gap:10px}
+.flyout .small a::before{content:"";width:16px;height:16px;flex:none;background:currentColor;opacity:.55;-webkit-mask:var(--ic,none) center/contain no-repeat;mask:var(--ic,none) center/contain no-repeat}
+.flyout .small a:hover::before{opacity:1}
+.flyout .small a[href$="/table"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E")}
+.flyout .small a[href$="/players"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M5 20c.7-3.6 3.5-5.5 7-5.5s6.3 1.9 7 5.5'/%3E%3C/svg%3E")}
+.flyout .small a[href="#/"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='14' rx='3'/%3E%3Cpath d='M12 5v14'/%3E%3C/svg%3E")}
+.flyout .small a[href="#/stats"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 20v-6M12 20V5M18 20v-9'/%3E%3C/svg%3E")}
+.flyout .small a[href="#/mma"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11V7a2 2 0 014 0v3M11 10V6a2 2 0 014 0v4M15 10V8a2 2 0 014 0v6a6 6 0 01-6 6H12a6 6 0 01-5-3l-2-3a2 2 0 013-2l2 2'/%3E%3C/svg%3E")}
+.flyout .small a[href="#/mma/rankings"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3'/%3E%3C/svg%3E")}
+
+/* match tabs: slide to full width and dock under the header (no fade-in) */
+#app .localnav{top:54px!important;margin-top:0!important;background:transparent!important}
+#app .localnav::before{top:0!important;bottom:0;left:0;right:0;opacity:1!important;border:0!important;border-bottom:1px solid var(--line-2)!important;border-radius:0!important;background:var(--bg)!important;backdrop-filter:none!important;transition:left .28s var(--ease),right .28s var(--ease),background .28s}
+#app .localnav.stuck::before{left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--nav-bg)!important;backdrop-filter:saturate(180%) blur(18px)!important}
+#app .localnav,#app .localnav.stuck{border-bottom:0!important}
+@media (max-width:900px){#app .localnav{top:50px!important}}
