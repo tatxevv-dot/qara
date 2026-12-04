@@ -688,3 +688,39 @@ img.crest[data-o]{opacity:0;transition:opacity .45s ease}
 img.crest[data-o].ld{opacity:1}
 @media (max-width:720px){.mrow .crest{width:22px;height:22px}.hero .crest.lg,.hero img.lg{width:64px;height:64px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v3.1: blue only for details; names/links stay neutral ===== */
+a{color:inherit;text-decoration:none}
+.card-h .more,.more,.hr-h a,.lg-link,.s-back{color:var(--accent)}
+header.gnav .gnav-links a.active{background:var(--text);color:var(--bg)}
+.date.on,.datebar .on,.dates .on{background:var(--text);color:var(--bg)}
+.date.on b{color:var(--bg)}
+.btn{background:var(--text);color:var(--bg)}
+.btn:hover{background:var(--text-2);color:var(--bg)}
+.localnav .on,.localnav .active{color:var(--text);box-shadow:inset 0 -2px 0 var(--text)}
+.qchips a:hover{border-color:var(--text);color:var(--text)}
+.qm-k{color:var(--text);background:var(--fill)}
+.tabbar .on,.tabbar a.on,.tabbar a.active{background:var(--fill);color:var(--text)}
+.mrow .mid .tm-time{background:var(--fill-2);color:var(--text-2)}
+.mrow:hover .tm,.tbl tbody tr:hover a{color:var(--text)}
+.nav-list a:hover,.lead:hover{color:var(--text)}
+.skip{background:var(--text);color:var(--bg)}
+::selection{background:var(--text);color:var(--bg)}
+:focus-visible{outline-color:var(--text)}
+
+/* ===== home banners: each in its league's colours ===== */
+.hr-card.d{color:#fff;border:0!important}
+.hr-card.d .hr-top,.hr-card.d .hr-lgn{color:rgba(255,255,255,.92)}
+.hr-card.d .hr-lgn img{filter:brightness(0) invert(1)}
+.hr-card.d .hr-big{opacity:.22;filter:none}
+.hr-card.d .hr-pl{background:rgba(255,255,255,.2);color:#fff}
+.hr-card.d .hr-mn{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.hr-card.d .hr-mn.w{background:rgba(70,220,130,.35);box-shadow:inset 0 0 0 1px rgba(110,240,160,.8)}
+.hr-card.d .hr-mn.l{background:rgba(255,90,90,.35);box-shadow:inset 0 0 0 1px rgba(255,140,140,.8)}
+.hr-card.d.lg-PL{background:linear-gradient(135deg,#3d195b,#5a2a85)}
+.hr-card.d.lg-PD{background:linear-gradient(135deg,#ee3b3b,#ff7a45)}
+.hr-card.d.lg-SA{background:linear-gradient(135deg,#0a6fb5,#1fb3c9)}
+.hr-card.d.lg-BL1{background:linear-gradient(135deg,#b3141f,#e0301f)}
+.hr-card.d.lg-FL1{background:linear-gradient(135deg,#1f4fd0,#3b74f6)}
+.hr-card.d.lg-CL{background:linear-gradient(135deg,#0a1450,#1d3a9e)}
+.hr-card.d.lg-NL{background:linear-gradient(135deg,#1c3566,#3a62b3)}

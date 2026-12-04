@@ -76,7 +76,7 @@
       const fm = ((i && i.form) || []).map((f) => `<i class="hr-mn ${f.r}" title="${esc(f.n)}">${crest({ crest_url: f.u }, "mn")}</i>`).join("");
       return `<span class="hr-tm ${cls}"><span class="hr-cw">${crest(t, "")}</span><span class="hr-inf">${pos}${fm}</span></span>`;
     };
-    return `<a class="hr-item" href="#/match/${esc(m.id)}"><div class="hr-card d">${bigTxt(m.competition_id, big)}<div class="hr-top"><span class="hr-lgn">${lg}${esc(c.short)}</span><span>${it.live ? "LIVE" : esc(dayLbl(it.date).split(" · ")[0])}</span></div>${side(m.home, inf.h, "l")}${side(m.away, inf.a, "r")}</div>${caption(it.live, nm(m.home) + " — " + nm(m.away), (it.live ? "" : dayLbl(it.date) + " · ") + c.short)}</a>`;
+    return `<a class="hr-item" href="#/match/${esc(m.id)}"><div class="hr-card d lg-${esc(m.competition_id)}">${bigTxt(m.competition_id, big)}<div class="hr-top"><span class="hr-lgn">${lg}${esc(c.short)}</span><span>${it.live ? "LIVE" : esc(dayLbl(it.date).split(" · ")[0])}</span></div>${side(m.home, inf.h, "l")}${side(m.away, inf.a, "r")}</div>${caption(it.live, nm(m.home) + " — " + nm(m.away), (it.live ? "" : dayLbl(it.date) + " · ") + c.short)}</a>`;
   }
   /* место в таблице + последние 3 матча каждой команды (зелёный — победа, красный — поражение, серый — ничья) */
   async function loadInfo(items) {
