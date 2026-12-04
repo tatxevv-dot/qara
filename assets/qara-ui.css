@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap&subset=cyrillic');
 @import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Geologica:wght@600;700;800&display=swap&subset=cyrillic');
 /* qara. UI layer — redesign v1 (ui-ux-pro-max: pitch green + ink, display type, 4.5:1 contrast, 44px touch, reduced-motion) */
 
@@ -773,45 +772,27 @@ header.gnav{background:var(--bg-elev)!important}
 body{-webkit-overflow-scrolling:touch}
 .card,.mrow,.hr-card{will-change:auto}
 
-/* ===== UFC section: ufc.ru look — black, red, condensed italic caps, hard cuts ===== */
-
-body:has(.mm){--bg:#000;--bg-elev:#101011;--bg-sunk:#0a0a0a;--fill:#242428;--fill-2:#18181a;--text:#fff;--text-2:#bdbdc2;--text-3:#8c8c93;--line:#2c2c30;--line-2:#222226;--accent:#d20a0a;--accent-hover:#ee1c1c;--accent-soft:rgba(210,10,10,.18);--link:#ff4040;--on-accent:#fff;--nav-bg:#000;--nav-text:#fff;--win:#fff;--r-xl:0;--r-lg:0;--r-md:0;--r-sm:0;--r-xs:0;--shadow:none;--shadow-lg:0 12px 40px rgba(0,0,0,.7);--sk-base:#18181a;--sk-shine:#2a2a2e;color-scheme:dark}
-body:has(.mm) header.gnav{background:#000!important;border-bottom:3px solid #d20a0a}
-body:has(.mm) .gnav-lg img{background:#fff;border-radius:6px;padding:2px;box-sizing:border-box}
-body:has(.mm) .gnav-links a.active{background:#d20a0a!important;color:#fff!important;transform:skewX(-10deg)}
-body:has(.mm) .logo i{color:#d20a0a}
-.mm h1,.mm h2,.mm-hero h1,.mm-hero h2,.mm-evh b,.mm-who b,.mm-sec h2,.mm-ptop h1,.mm-rec b,.mm-hero-btn,.mm-sub a,.mm-tabs a,.mm-wc a,.mm-chip-live,.mm-belt,.card-h{font-family:"Oswald","Golos Text",sans-serif;text-transform:uppercase;font-style:italic;letter-spacing:.02em;font-weight:700}
-.mm .mm-h h1{font-size:clamp(34px,5vw,56px);line-height:1}
-.mm .card{background:var(--bg-elev);border:0;border-top:3px solid #d20a0a;border-radius:0;box-shadow:none}
-.mm .card-h{background:none;color:#fff;font-size:15px;padding:12px 16px}
-.mm-ev:hover,.mm .card:hover{background:#17171a}
-.mm-evh b{font-size:20px}
-.mm-evh small,.mm-evf,.mm-hero-ft{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--text-3)}
-.mm-date{color:#fff}
-.mm-fight{border-top:1px solid var(--line)}
-.mm-who b{font-size:17px;font-weight:700}
-.mm-side.l{opacity:.5}
-.mm-side.w .mm-who b{color:#fff;box-shadow:inset 0 -3px 0 #d20a0a}
-.mm-ph{border-radius:0;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);width:52px;height:52px;background:#26262a}
-.mm-ph.big{width:110px;height:110px}
-.mm-res b{font-family:"Oswald",sans-serif;font-style:italic;color:#d20a0a;font-size:15px}
-.mm-belt{background:#d20a0a;color:#fff;border-radius:0;padding:2px 10px;transform:skewX(-10deg)}
-.mm-sub{background:none;padding:0;gap:4px;border-bottom:1px solid var(--line);border-radius:0;width:100%}
-.mm-sub a{border-radius:0;padding:10px 18px;font-size:15px;color:var(--text-2);box-shadow:none}
-.mm-sub a.on{background:#d20a0a;color:#fff;box-shadow:none;transform:skewX(-10deg)}
-.mm-tabs a,.mm-wc a,.mm-wc button,.mm-tabs button{border-radius:0;border:1px solid var(--line);background:transparent;color:#fff;padding:8px 14px;transform:skewX(-10deg)}
-.mm-tabs .on,.mm-wc .on,.mm-tabs a.on,.mm-wc a.on{background:#d20a0a;border-color:#d20a0a;color:#fff}
-.mm-chip-live,.mm-chip,.mm-tags span{border-radius:0;background:#d20a0a;color:#fff;transform:skewX(-10deg);padding:3px 12px}
-.mm-tags span{background:#26262a;color:#ddd}.mm-tags .hl{background:#d20a0a;color:#fff}
-.mm-hero{border-radius:0;border:0;border-top:5px solid #d20a0a;background:radial-gradient(900px 420px at 88% -25%,rgba(210,10,10,.6),transparent 62%),linear-gradient(120deg,#0a0a0a 0 60%,#1b0505 100%);color:#fff;box-shadow:none}
-.mm-hero h1,.mm-hero h2{font-size:clamp(30px,4.6vw,54px);line-height:1;color:#fff}
-.mm-hero-btn{background:#d20a0a;color:#fff;border-radius:0;transform:skewX(-10deg);padding:12px 26px;border:0;transition:background .15s,transform .15s}
-.mm-hero-btn:hover{background:#ee1c1c;transform:skewX(-10deg) translateY(-2px)}
-.mm-hero-btn>*{display:inline-block;transform:skewX(10deg)}
-.mm-rec b{font-size:42px}
-.mm-bar,.mm-prog-bar{border-radius:0}
-.mm-row:hover,.mm-rk:hover{background:#17171a}
-.mm .btn{background:#d20a0a;color:#fff;border-radius:0;transform:skewX(-10deg);font-family:"Oswald",sans-serif;text-transform:uppercase;font-style:italic}
-body:has(.mm) .foot{border-top:3px solid #d20a0a;background:#000}
-body:has(.mm) .tabbar{background:#000;border:0;border-top:3px solid #d20a0a;border-radius:0}
-body:has(.mm) .tabbar .on{background:#d20a0a;color:#fff}
+/* ===== UFC section: same site, dark only; sub-nav moves into the header ===== */
+.mm .mm-seg,.mm .mm-title{display:none!important}
+.gnav-ufc{display:none;align-items:center;gap:4px;margin-left:auto;margin-right:10px}
+.gnav-ufc a{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:13.5px;color:var(--text);white-space:nowrap;transition:background .15s}
+.gnav-ufc a:hover,.gnav-ufc a.on{background:var(--fill-2)}
+.gnav-ufc svg{width:16px;height:16px;opacity:.7}
+body:has(.mm) .gnav-lg{display:none!important}
+@media (min-width:1100px){body:has(.mm) .gnav-ufc{display:flex}}
+@media (min-width:901px) and (max-width:1099px){body:has(.mm) .gnav-ufc{display:flex}}
+/* phones: a second header row — league icons (or UFC sections) as a swipeable strip */
+@media (max-width:900px){
+  header.gnav .gnav-in{height:auto;min-height:50px;flex-wrap:wrap;row-gap:0;padding-top:0;padding-bottom:0}
+  header.gnav .logo{order:1;min-height:50px;display:inline-flex;align-items:center}
+  header.gnav .gnav-icons{order:2;margin-left:auto;min-height:50px}
+  .gnav-lg,.gnav-ufc{order:3;flex:0 0 100%;margin:0 -2px;padding:2px 2px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
+  .gnav-lg::-webkit-scrollbar,.gnav-ufc::-webkit-scrollbar{display:none}
+  body:has(.mm) .gnav-lg{display:none!important}
+  .gnav-lg a{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg-elev)}
+  .gnav-lg img{width:24px!important;height:24px!important;max-width:24px}
+  .gnav-ufc{display:none}
+  body:has(.mm) .gnav-ufc{display:flex}
+  .gnav-ufc a{flex:1;justify-content:center;min-height:38px}
+  #app .localnav{top:98px!important}
+}
