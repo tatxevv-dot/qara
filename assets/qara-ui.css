@@ -1,6 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@500;
+@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap&subset=cyrillic');
 /* qara. UI layer — redesign v1 (ui-ux-pro-max: pitch green + ink, display type, 4.5:1 contrast, 44px touch, reduced-motion) */
-400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap&subset=cyrillic');
 :root{
   --font-display:"Unbounded","Onest",-apple-system,"Segoe UI",sans-serif;
   --bg:#f8f6f1;--bg-elev:#fffdfa;--bg-sunk:#f2efe8;--fill:#ebe7de;--fill-2:#f3f0e9;
@@ -544,7 +543,6 @@ img.crest[data-o].ld{opacity:1}
 
 /* qara. design system v2 — "Matchday ink": ink + acid lime, hard type, hairlines, mono figures.
    One file owns tokens, type, nav, cards, tables, controls, motion. Loaded last. */
-600;700;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap&subset=cyrillic');
 :root{
   --font:"Golos Text",-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-display:"Geologica","Golos Text",-apple-system,sans-serif;
