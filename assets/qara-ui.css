@@ -796,3 +796,58 @@ body:has(.mm) .gnav-lg{display:none!important}
   .gnav-ufc a{flex:1;justify-content:center;min-height:38px}
   #app .localnav{top:98px!important}
 }
+
+/* ===== v3.5: header buttons without plates; clean dropdown panels ===== */
+:root{--hh:55px}
+@media (max-width:900px){:root{--hh:99px}}
+.icon-btn,.icon-btn:hover{background:transparent!important;border:0!important;box-shadow:none!important}
+.icon-btn{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:50%;color:var(--text-2)}
+.icon-btn:hover{color:var(--text)}
+.icon-btn:hover svg{transform:scale(1.08)}
+.flyout{top:var(--hh)!important;background:var(--bg-elev)!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 24px 40px -24px rgba(10,12,16,.35)!important;transform:translateY(-6px);transition:opacity .18s ease,transform .22s var(--ease),visibility .18s!important;max-height:calc(100dvh - var(--hh) - 8px);overflow-y:auto}
+.flyout.open{transform:none}
+.scrim{inset:var(--hh) 0 0 0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(10,12,16,.4)!important}
+.flyout-in{max-width:var(--maxw);padding:22px var(--gutter) 26px;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.flyout h6{margin:0 0 10px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3)}
+.flyout .big{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.flyout .big a{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;letter-spacing:-.005em;padding:10px 12px;border-radius:10px;color:var(--text);transform:none!important;animation:none!important}
+.flyout .big a img{width:26px;height:26px;margin:0}
+.flyout .small a{padding:8px 10px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text-2);transform:none!important}
+.flyout .big a:hover,.flyout .small a:hover{background:var(--fill-2);color:var(--text)}
+.search-panel .flyout-in{display:block;max-width:760px}
+.search-input{border-bottom:1px solid var(--line);padding-bottom:12px}
+.search-input input{font:600 22px/1.2 var(--font);letter-spacing:-.02em}
+.search-input svg{width:20px;height:20px}
+.search-results{max-height:50vh}
+@media (max-width:900px){
+  .flyout-in{grid-template-columns:1fr;gap:18px;padding:16px var(--gutter) 22px}
+  .flyout .big{grid-template-columns:1fr 1fr}
+  .flyout .big a{font-size:14px;padding:9px 10px}
+  .search-input input{font-size:18px}
+}
+
+/* ===== v3.6: UFC = the same site. Flat cards, no gradients, theme-aware ===== */
+.mm .mm-hero{background:var(--bg-elev);background-image:none;color:var(--text);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow);padding:18px 18px 16px}
+.mm .mm-hero::before,.mm .mm-hero::after{content:none;background:none}
+.mm .mm-hero h2{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);color:var(--text)}
+.mm .mm-hero-meta,.mm .mm-hf,.mm .mm-hf b,.mm .mm-hero-vs i{color:var(--text)}
+.mm .mm-hero-meta span,.mm .mm-hf small,.mm .mm-hero-vs small,.mm .mm-hero-ft,.mm .mm-hero-eb{color:var(--text-3);opacity:1}
+.mm .mm-chip-live,.mm .mm-chip-live.on{background:var(--fill-2);color:var(--text);border-radius:99px;font-weight:700}
+.mm .mm-chip-live.on{background:var(--live);color:#fff}
+.mm .mm-hero-btn{background:var(--text);color:var(--bg);border-radius:var(--r-md);height:46px;font-weight:600;font-size:15px;transition:background .15s,transform .15s}
+.mm .mm-hero-btn:hover{background:var(--text-2)}
+.mm .mm-hero-btn span{background:rgba(127,127,127,.25)}
+.mm .mm-hero-btn svg{fill:var(--bg)}
+.mm .mm-hero-sk{border-radius:var(--r-xl)}
+.mm .mm-ph.hero{box-shadow:none}
+.mm .mm-belt{background:var(--fill-2);color:var(--warn);border-radius:99px}
+.mm .mm-prog-bar{background:var(--fill)}
+.mm .mm-prog-bar u{background:var(--text)}
+.mm [class*="gradient"]{background-image:none}
+/* home banner for UFC: same flat, league-coloured style as the football banners */
+.hr-card.k-UFC{background:linear-gradient(135deg,#b80f22,#e4112b)!important}
+.hr-card.k-UFC .hr-ln{display:none}
+.hr-card.k-UFC .hr-ufcl{left:6%;top:9%;transform:none;text-align:left}
+.hr-card.k-UFC .hr-ufcl img{margin:0}
+.hr-card.k-UFC .hr-tm.fg{top:14%;height:86%;width:38%}
+.hr-card.k-UFC .hr-tm.l{left:8%}.hr-card.k-UFC .hr-tm.r{right:8%}
