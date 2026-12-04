@@ -724,3 +724,17 @@ header.gnav .gnav-links a.active{background:var(--text);color:var(--bg)}
 .hr-card.d.lg-FL1{background:linear-gradient(135deg,#1f4fd0,#3b74f6)}
 .hr-card.d.lg-CL{background:linear-gradient(135deg,#0a1450,#1d3a9e)}
 .hr-card.d.lg-NL{background:linear-gradient(135deg,#1c3566,#3a62b3)}
+
+/* ===== v3.2: league icons live in the header; columns scroll independently ===== */
+.qchips{display:none!important}
+.gnav-lg{display:none;align-items:center;gap:2px;margin-left:auto;margin-right:10px}
+.gnav-lg a{width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r-sm);transition:background .15s,transform .15s var(--ease)}
+.gnav-lg a:hover{background:var(--fill-2);transform:translateY(-1px)}
+.gnav-lg img{width:22px;height:22px;object-fit:contain}
+@media (min-width:1100px){.gnav-lg{display:flex}}
+@media (min-width:901px){
+  .cols>*{position:sticky;top:64px;max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:2px}
+  .cols>*::-webkit-scrollbar{width:6px}
+  .cols>*::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+  .side{top:64px}
+}
