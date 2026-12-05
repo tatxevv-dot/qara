@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="assets/zone.min.css?v=12">
 <link rel="stylesheet" href="assets/stats.css?v=23">
 <link rel="stylesheet" href="assets/mma.css?v=5">
-<link rel="stylesheet" href="assets/qara-ui.css?v=34">
+<link rel="stylesheet" href="assets/qara-ui.css?v=35">
 <script>
 try{var t=JSON.parse(localStorage.getItem("zone.theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}
 addEventListener("hashchange",function(){window.__zn=Date.now()});
@@ -120,5 +120,6 @@ addEventListener("hashchange",function(){window.__zn=Date.now()});
 <script src="assets/mma.js?v=7"></script>
 <script src="assets/hero.js?v=21"></script>
 <script>(function(){function u(){var h=location.hash;document.querySelectorAll(".gnav-ufc a").forEach(function(a){a.classList.toggle("on",a.dataset.u==="past"?/t=past/.test(h):/rankings/.test(h))})}addEventListener("hashchange",u);u()})()</script>
+<script>(function(){var r=document.documentElement,g=function(){return document.querySelector(".gnav")};function m(){var e=g();if(e)r.style.setProperty("--hh",Math.round(e.getBoundingClientRect().height)+"px")}addEventListener("resize",m);addEventListener("load",m);addEventListener("hashchange",function(){setTimeout(m,60)});if(window.ResizeObserver){var t=setInterval(function(){var e=g();if(e){clearInterval(t);new ResizeObserver(m).observe(e);m()}},100)}m()})()</script>
 </body>
 </html>
