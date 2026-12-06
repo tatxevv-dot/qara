@@ -100,7 +100,7 @@
 .qpm-rt{position:absolute;top:-4px;right:-10px;padding:3px 9px;border-radius:99px;font-weight:800;font-size:14px;color:#fff;background:#6b7280}
 .qpm-rt.r-elite{background:#1fa95b}.qpm-rt.r-good{background:#7bb83a}.qpm-rt.r-ok{background:#d9a21b}.qpm-rt.r-bad{background:#e5484d}
 .qpm-nm{font-size:20px;font-weight:700;letter-spacing:-.02em}.qpm-tm{margin-top:2px;font-size:13px;color:var(--text-3,#8790a2)}
-.qpm-meta{display:flex;justify-content:center;gap:28px;margin-top:12px}.qpm-meta div{display:flex;flex-direction:column}.qpm-meta b{font-size:16px}.qpm-meta span{font-size:12px;color:var(--text-3,#8790a2)}
+.qpm-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:12px}.qpm-meta div{align-items:center;text-align:center}.qpm-meta div{display:flex;flex-direction:column}.qpm-meta b{font-size:16px}.qpm-meta span{font-size:12px;color:var(--text-3,#8790a2)}
 .qpm-bd{padding:4px 16px 8px}
 .qpm-h{margin:14px 0 8px;font-size:13px;font-weight:700;color:var(--text-2,#566074);text-transform:uppercase;letter-spacing:.05em}
 .qpm-r{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line-2,rgba(128,128,128,.18));font-size:14.5px}.qpm-r:last-child{border-bottom:0}.qpm-r span{color:var(--text-2,#566074)}.qpm-r b{font-variant-numeric:tabular-nums;font-size:15px}
@@ -110,7 +110,9 @@
 @media(min-width:900px){
  .qpm{align-items:center}
  .qpm-box{max-width:${shots.length ? 920 : 440}px;border-radius:24px;display:grid;grid-template-columns:${shots.length ? "260px 1fr" : "1fr"};grid-template-areas:"hd bd" "ft bd";align-content:start}
- .qpm-hd{grid-area:hd;padding-top:26px}.qpm-bd{grid-area:bd;padding:18px 20px 8px}.qpm-ft{grid-area:ft;position:static;background:none;align-self:end;padding:0 16px 18px}
+ .qpm-box{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 34%,var(--bg-elev,#fff)),var(--bg-elev,#fff) 75%) left top/260px 100% no-repeat,var(--bg-elev,#fff)}
+ .qpm-hd{grid-area:hd;padding-top:26px;background:none;min-width:0}
+ .qpm-r{padding:7px 2px;font-size:14px}.qpm-h{margin:12px 0 4px}.qpm-bd{grid-area:bd;padding:18px 20px 8px}.qpm-ft{grid-area:ft;position:static;background:none;align-self:end;padding:0 16px 18px}
  .qpm-bd{${shots.length ? "display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:start" : ""}}
  .qpm-bd>.qpm-mp{padding-top:0}
  .qpm-map{width:100%}
