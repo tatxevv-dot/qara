@@ -69,6 +69,34 @@
     box.innerHTML = `<div class="lu luw card" style="--hc:${tc(m.home)};--ac:${tc(m.away)}"><div class="lu-hz"><div class="lu-hhead">${hh(m.home, m.home_team_id)}${hh(m.away, m.away_team_id)}</div><div class="lu-hpitch"><svg class="hl" viewBox="0 0 105 68" preserveAspectRatio="none"><g fill="none" stroke="var(--pitch-line)" stroke-width=".3"><rect x="1" y="1" width="103" height="66"/><line x1="52.5" y1="1" x2="52.5" y2="67"/><circle cx="52.5" cy="34" r="9.15"/><rect x="1" y="13.85" width="16.5" height="40.3"/><rect x="1" y="24.85" width="5.5" height="18.3"/><rect x="87.5" y="13.85" width="16.5" height="40.3"/><rect x="98.5" y="24.85" width="5.5" height="18.3"/></g></svg>${halfH(m.home_team_id, true).replace(/class="pl"/g, 'class="pl h"')}${halfH(m.away_team_id, false).replace(/class="pl"/g, 'class="pl a"')}</div></div>
       <div class="lu-vt">${head(m.away, m.away_team_id)}<div class="lu-pitch"><div class="lu-half">${halfLines}${half(m.away_team_id, true).replace(/class="pl"/g, 'class="pl a"')}</div><div class="lu-half flip">${halfLines}${half(m.home_team_id, false).replace(/class="pl"/g, 'class="pl h"')}</div></div>${head(m.home, m.home_team_id)}</div>
       <div class="lu-bench">${bench(m.home, m.home_team_id)}${bench(m.away, m.away_team_id)}</div></div>`;
+
+    // карточка игрока со статой за этот матч
+    box.onclick = (e) => {
+      const a = e.target.closest("a.pl, a.brow"); if (!a || !box.contains(a)) return;
+      const pid = +(a.getAttribute("href") || "").split("/").pop();
+      const p = pms.find((x) => +x.player_id === pid); if (!p) return;
+      e.preventDefault();
+      const s = p.raw?.s || {}, c = cnt(p), n = (v) => +v || 0, fx = (v) => (v ? (+v).toFixed(2) : "0.00");
+      const gk = /^G/.test(p.raw?.abbr || "");
+      const L = { totalGoals: "Голы", goalAssists: "Передачи", totalShots: "Удары", shotsOnTarget: "Удары в створ", foulsCommitted: "Фолы", foulsSuffered: "Фолов на нём", offsides: "Офсайды", yellowCards: "Жёлтые", redCards: "Красные", ownGoals: "Автоголы", saves: "Сейвы", shotsFaced: "Удары по воротам", goalsConceded: "Пропущено", appearances: "Матчи", subIns: "Выходы на замену" };
+      const skip = gk ? [] : ["saves", "shotsFaced", "goalsConceded"];
+      const rows = [["Позиция", p.raw?.pos || "–"], ["Состав", p.raw?.starter ? "Стартовый" : "Запас"], ["Минуты", p.minutes ?? 0],
+        ...(p.raw?.inM != null ? [["Вышел", p.raw.inM + "'"]] : []), ...(p.raw?.outM != null ? [["Заменён", p.raw.outM + "'"]] : []),
+        ["Голы", c.g], ["Передачи", c.a], ["xG", fx(p.xg)], ["xA", fx(p.xa)],
+        ...Object.keys(L).filter((k) => !skip.includes(k) && k !== "totalGoals" && k !== "goalAssists" && k !== "appearances" && k !== "subIns").map((k) => [L[k], n(s[k])]),
+        ...Object.keys(s).filter((k) => !(k in L) && typeof s[k] === "number").map((k) => [k, s[k]])];
+      const team = p.team_id === m.home_team_id ? m.home : m.away;
+      document.getElementById("pmModal")?.remove();
+      const w = document.createElement("div"); w.id = "pmModal"; w.className = "pm-modal";
+      w.innerHTML = `<div class="pm-box" role="dialog" aria-modal="true"><button class="pm-x" aria-label="Закрыть">×</button>
+        <div class="pm-top"><img src="${headshot(p.player_id)}" alt="" onerror="__phErr(this,'${p.player_id}')"><div class="pm-nm"><b>${esc(p.player?.name || "")}</b><small>${esc(team?.name || "")} · #${esc(p.raw?.jersey || "–")} · ${esc(p.raw?.pos || "")}</small></div>${p.rating ? `<span class="rating ${ratingCls(p.rating)}">${Number(p.rating).toFixed(1)}</span>` : ""}</div>
+        <div class="pm-grid">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+        <a class="pm-go" href="#/player/${p.player_id}">Профиль игрока →</a></div>`;
+      const close = () => { w.remove(); document.removeEventListener("keydown", esc2); };
+      const esc2 = (ev) => { if (ev.key === "Escape") close(); };
+      w.addEventListener("click", (ev) => { if (ev.target === w || ev.target.closest(".pm-x") || ev.target.closest(".pm-go")) close(); });
+      document.addEventListener("keydown", esc2); document.body.appendChild(w);
+    };
   };
 })();
 
