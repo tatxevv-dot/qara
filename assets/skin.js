@@ -75,26 +75,59 @@
       const a = e.target.closest && e.target.closest(".luw a.pl, .luw a.brow"); if (!a) return;
       const pid = +(a.getAttribute("href") || "").split("/").pop();
       const p = pms.find((x) => +x.player_id === pid); if (!p) return;
-      e.preventDefault();
+      e.preventDefault(); e.stopPropagation();
       const s = p.raw?.s || {}, c = cnt(p), n = (v) => +v || 0, fx = (v) => (v ? (+v).toFixed(2) : "0.00");
       const gk = /^G/.test(p.raw?.abbr || "");
-      const L = { totalGoals: "Голы", goalAssists: "Передачи", totalShots: "Удары", shotsOnTarget: "Удары в створ", foulsCommitted: "Фолы", foulsSuffered: "Фолов на нём", offsides: "Офсайды", yellowCards: "Жёлтые", redCards: "Красные", ownGoals: "Автоголы", saves: "Сейвы", shotsFaced: "Удары по воротам", goalsConceded: "Пропущено", appearances: "Матчи", subIns: "Выходы на замену" };
-      const skip = gk ? [] : ["saves", "shotsFaced", "goalsConceded"];
-      const rows = [["Позиция", p.raw?.pos || "–"], ["Состав", p.raw?.starter ? "Стартовый" : "Запас"], ["Минуты", p.minutes ?? 0],
-        ...(p.raw?.inM != null ? [["Вышел", p.raw.inM + "'"]] : []), ...(p.raw?.outM != null ? [["Заменён", p.raw.outM + "'"]] : []),
-        ["Голы", c.g], ["Передачи", c.a], ["xG", fx(p.xg)], ["xA", fx(p.xa)],
-        ...Object.keys(L).filter((k) => !skip.includes(k) && k !== "totalGoals" && k !== "goalAssists" && k !== "appearances" && k !== "subIns").map((k) => [L[k], n(s[k])]),
-        ...Object.keys(s).filter((k) => !(k in L) && typeof s[k] === "number").map((k) => [k, s[k]])];
       const team = p.team_id === m.home_team_id ? m.home : m.away;
-      document.getElementById("pmModal")?.remove();
-      const w = document.createElement("div"); w.id = "pmModal"; w.className = "pm-modal"; w.style.cssText = "position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)";
-      w.innerHTML = `<div class="pm-box" role="dialog" aria-modal="true"><button class="pm-x" aria-label="Закрыть">×</button>
-        <div class="pm-top"><img src="${headshot(p.player_id)}" alt="" onerror="__phErr(this,'${p.player_id}')"><div class="pm-nm"><b>${esc(p.player?.name || "")}</b><small>${esc(team?.name || "")} · #${esc(p.raw?.jersey || "–")} · ${esc(p.raw?.pos || "")}</small></div>${p.rating ? `<span class="rating ${ratingCls(p.rating)}">${Number(p.rating).toFixed(1)}</span>` : ""}</div>
-        <div class="pm-grid">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
-        <a class="pm-go" href="#/player/${p.player_id}">Профиль игрока →</a></div>`;
+      const col = tc(team);
+      const T = (k, v) => `<div class="qpm-t"><b>${v}</b><span>${k}</span></div>`;
+      const att = [["Голы", c.g], ["Передачи", c.a], ["xG", fx(p.xg)], ["xA", fx(p.xa)], ["Удары", n(s.totalShots ?? p.shots)], ["В створ", n(s.shotsOnTarget ?? p.shots_on_target)]];
+      const gkr = gk ? [["Сейвы", n(s.saves)], ["Удары по воротам", n(s.shotsFaced)], ["Пропущено", n(s.goalsConceded)]] : [];
+      const dis = [["Фолы", n(s.foulsCommitted)], ["Фолов на нём", n(s.foulsSuffered)], ["Офсайды", n(s.offsides)], ["Жёлтые", n(s.yellowCards)], ["Красные", n(s.redCards)], ["Автоголы", n(s.ownGoals)]];
+      const known = ["totalGoals", "goalAssists", "totalShots", "shotsOnTarget", "foulsCommitted", "foulsSuffered", "offsides", "yellowCards", "redCards", "ownGoals", "saves", "shotsFaced", "goalsConceded", "appearances", "subIns"];
+      const rest = Object.keys(s).filter((k) => !known.includes(k) && typeof s[k] === "number").map((k) => [k, s[k]]);
+      const sec = (h, arr) => arr.length ? `<div class="qpm-h">${h}</div><div class="qpm-g">${arr.map(([k, v]) => T(k, v)).join("")}</div>` : "";
+      const shots = evs.filter((x) => +x.player_id === pid && x.raw?.x != null);
+      const shotSvg = shots.length ? `<div class="qpm-h">Удары в матче · ${shots.length}</div><svg class="qpm-map" viewBox="0 0 68 52.5"><rect width="68" height="52.5" fill="#31483c"/><g fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35"><rect x="1" y="1" width="66" height="51.5"/><rect x="13.8" y="1" width="40.4" height="16.5"/><rect x="24.8" y="1" width="18.4" height="5.5"/><path d="M26.7 17.5a9.15 9.15 0 0 0 14.6 0"/><circle cx="34" cy="11" r=".5" fill="rgba(255,255,255,.5)"/></g>${shots.map((x) => { const goal = /goal/.test(x.type), cx = (100 - x.raw.y) / 100 * 68, cy = (100 - x.raw.x) / 50 * 52.5 + 1, r = 1.4 + Math.sqrt(+x.raw.xg || .02) * 5; return `<circle cx="${cx.toFixed(1)}" cy="${Math.min(51, cy).toFixed(1)}" r="${r.toFixed(1)}" fill="${goal ? "#3ddc84" : "#ffb020"}" fill-opacity=".85" stroke="#fff" stroke-width=".4"><title>${x.minute}' · xG ${(+x.raw.xg || 0).toFixed(2)}</title></circle>`; }).join("")}</svg><div class="qpm-lg"><i style="background:#3ddc84"></i>Гол<i style="background:#ffb020"></i>Удар · размер = xG</div>` : "";
+      if (!document.getElementById("qpmCss")) { const st = document.createElement("style"); st.id = "qpmCss"; st.textContent = `
+.qpm{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);animation:qpmf .2s}
+.qpm-box{position:relative;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;background:var(--bg-elev,#fff);color:var(--text,#111);box-shadow:0 -20px 60px rgba(0,0,0,.5);animation:qpmu .28s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+@keyframes qpmf{from{opacity:0}}@keyframes qpmu{from{transform:translateY(40px);opacity:0}}
+.qpm-hd{position:relative;padding:22px 16px 14px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 38%,transparent),transparent)}
+.qpm-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(128,128,128,.22);color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.qpm-av{position:relative;width:92px;height:92px;margin:0 auto 10px}
+.qpm-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;background:var(--fill,#e8ebf1);box-shadow:0 0 0 3px var(--c)}
+.qpm-rt{position:absolute;top:-4px;right:-10px;padding:3px 9px;border-radius:99px;font-weight:800;font-size:14px;color:#fff;background:#6b7280}
+.qpm-rt.r-elite{background:#1fa95b}.qpm-rt.r-good{background:#7bb83a}.qpm-rt.r-ok{background:#d9a21b}.qpm-rt.r-bad{background:#e5484d}
+.qpm-nm{font-size:20px;font-weight:700;letter-spacing:-.02em}.qpm-tm{margin-top:2px;font-size:13px;color:var(--text-3,#8790a2)}
+.qpm-meta{display:flex;justify-content:center;gap:28px;margin-top:12px}.qpm-meta div{display:flex;flex-direction:column}.qpm-meta b{font-size:16px}.qpm-meta span{font-size:12px;color:var(--text-3,#8790a2)}
+.qpm-bd{padding:4px 16px 8px}
+.qpm-h{margin:14px 0 8px;font-size:13px;font-weight:700;color:var(--text-2,#566074);text-transform:uppercase;letter-spacing:.05em}
+.qpm-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qpm-t{padding:10px 8px;border-radius:14px;background:var(--fill-2,#f1f3f7);text-align:center}.qpm-t b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.qpm-t span{font-size:11.5px;color:var(--text-2,#566074)}
+.qpm-map{display:block;width:100%;border-radius:12px}.qpm-lg{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--text-2,#566074)}.qpm-lg i{width:9px;height:9px;border-radius:50%}.qpm-lg i+*{margin-right:8px}
+.qpm-ft{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg-elev,#fff) 70%,transparent)}
+.qpm-ft a{flex:1;padding:12px;border-radius:99px;text-align:center;font-weight:700;font-size:15px;text-decoration:none;background:var(--fill-2,#f1f3f7);color:inherit;border:1px solid var(--line,#d8dce4)}
+@media(min-width:900px){
+ .qpm{align-items:center}
+ .qpm-box{max-width:${shots.length ? 820 : 460}px;border-radius:24px;display:grid;grid-template-columns:${shots.length ? "300px 1fr" : "1fr"};grid-template-areas:"hd bd" "ft bd";align-content:start}
+ .qpm-hd{grid-area:hd;padding-top:26px}.qpm-bd{grid-area:bd;padding:18px 20px 8px}.qpm-ft{grid-area:ft;position:static;background:none;align-self:end;padding:0 16px 18px}
+ .qpm-g{grid-template-columns:repeat(3,1fr)}
+ .qpm-map{max-width:340px;margin:0 auto}
+ ${shots.length ? "" : '.qpm-box{grid-template-areas:"hd" "bd" "ft"}'}
+}`; document.head.appendChild(st); }
+      document.getElementById("qpm")?.remove();
+      const w = document.createElement("div"); w.id = "qpm"; w.className = "qpm";
+      w.innerHTML = `<div class="qpm-box" style="--c:${col}" role="dialog" aria-modal="true">
+        <div class="qpm-hd"><button class="qpm-x" aria-label="Закрыть">×</button>
+          <div class="qpm-av"><img src="${headshot(p.player_id)}" alt="" onerror="__phErr(this,'${p.player_id}')">${p.rating ? `<span class="qpm-rt ${ratingCls(p.rating)}">${Number(p.rating).toFixed(1)}</span>` : ""}</div>
+          <div class="qpm-nm">${esc(p.player?.name || "")}</div><div class="qpm-tm">${esc(team?.name || "")} · ${p.raw?.starter ? "Стартовый состав" : "Запас"}</div>
+          <div class="qpm-meta"><div><b>${esc(p.raw?.abbr || p.raw?.pos || "–")}</b><span>Позиция</span></div><div><b>${esc(p.raw?.jersey || "–")}</b><span>Номер</span></div><div><b>${p.minutes ?? 0}'</b><span>Минуты</span></div>${p.raw?.inM != null ? `<div><b>${p.raw.inM}'</b><span>Вышел</span></div>` : ""}${p.raw?.outM != null ? `<div><b>${p.raw.outM}'</b><span>Заменён</span></div>` : ""}</div></div>
+        <div class="qpm-bd">${sec("Атака", att)}${sec("Вратарь", gkr)}${sec("Дисциплина", dis)}${sec("Прочее", rest)}${shotSvg}</div>
+        <div class="qpm-ft"><a href="#/player/${p.player_id}">Профиль игрока</a></div></div>`;
       const close = () => { w.remove(); document.removeEventListener("keydown", esc2); };
       const esc2 = (ev) => { if (ev.key === "Escape") close(); };
-      w.addEventListener("click", (ev) => { if (ev.target === w || ev.target.closest(".pm-x") || ev.target.closest(".pm-go")) close(); });
+      w.addEventListener("click", (ev) => { if (ev.target === w || ev.target.closest(".qpm-x") || ev.target.closest(".qpm-ft a")) close(); });
       document.addEventListener("keydown", esc2); document.body.appendChild(w);
     };
     if (!window.__luBound) { window.__luBound = 1; document.addEventListener("click", (e) => window.__luOpen && window.__luOpen(e), true); }
