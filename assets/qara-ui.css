@@ -887,3 +887,7 @@ body:has(.mm) .gnav-lg{display:none!important}
   .lu-bt{min-width:0}
 }
 
+
+/* курсор-«рука» только на игроках в составах */
+.luw,.luw .lu-pitch,.luw .lu-hpitch,.luw .lu-half,.luw .lu-bench{cursor:default}
+.luw a.pl,.luw a.brow,.luw a.lu-hh,.luw a.lu-head{cursor:pointer}
