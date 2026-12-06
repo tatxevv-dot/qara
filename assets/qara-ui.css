@@ -514,10 +514,6 @@ html[data-theme="dark"] .seg button.on,html[data-theme="dark"] .seg .on{backgrou
 .seg button.on img,.seg .on img{filter:brightness(0) invert(1)}
 
 /* v14: тёмные лого на тёмной теме */
-html[data-theme="dark"] img[src$="logos/fl.svg"],
-html[data-theme="dark"] img[src$="logos/cl.svg"],
-html[data-theme="dark"] img[src$="logos/pl.svg"],
-html[data-theme="dark"] img[src$="logos/nl.svg"]{filter:brightness(0) invert(1)}
 
 /* v15: матчи стоят прямо на плашке лиги — без своих карточек и капсул */
 .mrow{margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;border-top:1px solid var(--line-2)!important}
@@ -683,7 +679,6 @@ img{max-width:100%}
 .sr-item img,.flyout a img{width:24px;height:24px;object-fit:contain;margin-right:8px;vertical-align:middle}
 .localnav .crest,.card-h .crest{width:24px;height:24px;object-fit:contain}
 .seg button img{width:22px;height:22px;object-fit:contain}
-html[data-theme="dark"] img[src$="logos/nl.svg"]{filter:brightness(0) invert(1)}
 img.crest[data-o]{opacity:0;transition:opacity .45s ease}
 img.crest[data-o].ld{opacity:1}
 @media (max-width:720px){.mrow .crest{width:22px;height:22px}.hero .crest.lg,.hero img.lg{width:64px;height:64px}}
@@ -739,7 +734,6 @@ header.gnav .gnav-links a.active{background:var(--text);color:var(--bg)}
 .tbl tbody tr>*{transition:none}
 /* logos: always visible, never white-on-white / dark-on-dark */
 .seg button.on img,.seg .on img,.seg button img{filter:none!important}
-html[data-theme="dark"] img[src$="logos/nl.svg"]{filter:none}
 html[data-theme="dark"] :is(img[src*="assets/logos/"],img[src*="leaguelogos"]):not(.hr-card *){background:#fff;border-radius:6px;box-sizing:border-box;padding:2px}
 html[data-theme="dark"] .seg button{background:transparent}
 .seg button.on{background:var(--bg-elev)!important;color:var(--text)!important}
@@ -879,3 +873,9 @@ body:has(.mm) .gnav-lg{display:none!important}
 .st-panel .st-seg{background:var(--fill-2);border:0;border-radius:99px;padding:3px;gap:2px}
 .st-panel .st-seg button{border-radius:99px;width:34px;height:30px;color:var(--text-3)}
 .st-panel .st-seg button.on{background:var(--bg-elev);color:var(--text);box-shadow:0 0 0 1px var(--line)}
+
+/* плеер на десктопе: компактнее, по центру */
+@media(min-width:900px){
+  .st-item .st-box{max-width:760px;margin-left:auto;margin-right:auto}
+  .stream-card{padding-bottom:14px}
+}
