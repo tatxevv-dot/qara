@@ -879,3 +879,10 @@ body:has(.mm) .gnav-lg{display:none!important}
   .st-item .st-box{max-width:760px;margin-left:auto;margin-right:auto}
   .stream-card{padding-bottom:14px}
 }
+
+/* составы на десктопе: компактнее, запасные в две колонки */
+@media(min-width:900px){
+  .luw{max-width:900px;margin-left:auto;margin-right:auto}
+  .lu-bench{align-items:start}
+  .lu-bt{min-width:0}
+}

@@ -54,7 +54,7 @@
     const bench = (t, tid) => {
       const rows = pms.filter((p) => p.team_id === tid && !p.raw?.starter).sort((a, b) => (b.minutes || 0) - (a.minutes || 0))
         .map((p) => `<a class="brow" href="#/player/${p.player_id}"><span class="no">${esc(p.raw?.jersey || "")}</span>${avatar(p.player_id, p.player?.name)}<span class="grow">${esc(p.player?.name)}<br><small>${esc(p.raw?.pos || "")}${p.raw?.subIn ? ` · <span style="color:var(--win)">↑ ${p.raw.inM}'</span>` : ""}</small></span><span class="bmk">${marks(p)}</span>${p.minutes ? ratingChip(p.rating) : ""}</a>`).join("");
-      return rows ? `<div class="lu-sub">Запасные · ${esc(t.short_name || t.name)}</div><div class="bench1">${rows}</div>` : "";
+      return rows ? `<div class="lu-bt"><div class="lu-sub">Запасные · ${esc(t.short_name || t.name)}</div><div class="bench1">${rows}</div></div>` : "";
     };
     const halfH = (tid, home) => {
       const f = (tid === m.home_team_id ? H : A)?.raw?.formation;
