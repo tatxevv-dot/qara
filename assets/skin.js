@@ -71,8 +71,8 @@
       <div class="lu-bench">${bench(m.home, m.home_team_id)}${bench(m.away, m.away_team_id)}</div></div>`;
 
     // карточка игрока со статой за этот матч
-    box.onclick = (e) => {
-      const a = e.target.closest("a.pl, a.brow"); if (!a || !box.contains(a)) return;
+    window.__luOpen = (e) => {
+      const a = e.target.closest && e.target.closest(".luw a.pl, .luw a.brow"); if (!a) return;
       const pid = +(a.getAttribute("href") || "").split("/").pop();
       const p = pms.find((x) => +x.player_id === pid); if (!p) return;
       e.preventDefault();
@@ -87,7 +87,7 @@
         ...Object.keys(s).filter((k) => !(k in L) && typeof s[k] === "number").map((k) => [k, s[k]])];
       const team = p.team_id === m.home_team_id ? m.home : m.away;
       document.getElementById("pmModal")?.remove();
-      const w = document.createElement("div"); w.id = "pmModal"; w.className = "pm-modal";
+      const w = document.createElement("div"); w.id = "pmModal"; w.className = "pm-modal"; w.style.cssText = "position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)";
       w.innerHTML = `<div class="pm-box" role="dialog" aria-modal="true"><button class="pm-x" aria-label="Закрыть">×</button>
         <div class="pm-top"><img src="${headshot(p.player_id)}" alt="" onerror="__phErr(this,'${p.player_id}')"><div class="pm-nm"><b>${esc(p.player?.name || "")}</b><small>${esc(team?.name || "")} · #${esc(p.raw?.jersey || "–")} · ${esc(p.raw?.pos || "")}</small></div>${p.rating ? `<span class="rating ${ratingCls(p.rating)}">${Number(p.rating).toFixed(1)}</span>` : ""}</div>
         <div class="pm-grid">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
@@ -97,6 +97,7 @@
       w.addEventListener("click", (ev) => { if (ev.target === w || ev.target.closest(".pm-x") || ev.target.closest(".pm-go")) close(); });
       document.addEventListener("keydown", esc2); document.body.appendChild(w);
     };
+    if (!window.__luBound) { window.__luBound = 1; document.addEventListener("click", (e) => window.__luOpen && window.__luOpen(e), true); }
   };
 })();
 
