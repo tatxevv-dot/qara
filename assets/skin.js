@@ -85,6 +85,30 @@
       const gkr = gk ? [["Сейвы", n(s.saves)], ["Удары по воротам", n(s.shotsFaced)], ["Пропущено", n(s.goalsConceded)]] : [];
       const dis = [["Фолы", n(s.foulsCommitted)], ["Фолов на нём", n(s.foulsSuffered)], ["Офсайды", n(s.offsides)], ["Жёлтые", n(s.yellowCards)], ["Красные", n(s.redCards)], ["Автоголы", n(s.ownGoals)]];
       const known = ["totalGoals", "goalAssists", "totalShots", "shotsOnTarget", "foulsCommitted", "foulsSuffered", "offsides", "yellowCards", "redCards", "ownGoals", "saves", "shotsFaced", "goalsConceded", "appearances", "subIns"];
+      // расширенная стата: считаем из событий матча
+      const SH = ["goal", "penalty_goal", "penalty_missed", "shot_on", "shot_off", "shot_blocked", "woodwork"];
+      const low = (v) => String(v || "").trim().toLowerCase();
+      const all = evs.filter((x) => SH.includes(x.type));
+      const mine = all.filter((x) => +x.player_id === pid);
+      const made = all.filter((x) => +x.player_id !== pid && x.team_id === p.team_id && x.raw?.assist && low(x.raw.assist) === low(p.player?.name));
+      const num = (arr, f) => arr.filter(f).length, sum = (arr) => arr.reduce((t, x) => t + (+x.raw?.xg || 0), 0);
+      const inBox = (x) => x.raw.x >= 84.3 && x.raw.y >= 20.35 && x.raw.y <= 79.65, big = (x) => +x.raw?.xg >= 0.3;
+      const pct = (v, t) => (t ? Math.round((v / t) * 100) + "%" : "–");
+      const sh = n(s.totalShots ?? p.shots), sot = n(s.shotsOnTarget ?? p.shots_on_target), xg = +p.xg || 0, xa = +p.xa || 0;
+      const located = mine.filter((x) => x.raw?.x != null), team_ = all.filter((x) => x.team_id === p.team_id);
+      const shd = [
+        ["Мимо", num(mine, (x) => x.type === "shot_off")], ["Заблокировано", num(mine, (x) => x.type === "shot_blocked")],
+        ["Штанга / перекладина", num(mine, (x) => x.type === "woodwork")], ["Из штрафной", num(located, inBox)],
+        ["Из-за штрафной", num(located, (x) => !inBox(x))], ["Головой", num(mine, (x) => x.raw?.foot === "H")],
+        ["Правой", num(mine, (x) => x.raw?.foot === "R")], ["Левой", num(mine, (x) => x.raw?.foot === "L")],
+        ["Пенальти", num(mine, (x) => x.raw?.penalty)], ["Голевые моменты (xG ≥ 0.30)", num(mine, big)],
+        ["xG за удар", mine.length ? (sum(mine) / mine.length).toFixed(2) : "–"], ["Точность ударов", pct(sot, sh)],
+        ["Реализация", pct(c.g, sh)], ["Голы минус xG", (c.g - xg).toFixed(2)]];
+      const cre = [["Удары после его передач", made.length], ["Из них голевые моменты", num(made, big)], ["xG + xA", (xg + xa).toFixed(2)], ["Гол + пас", c.g + c.a]];
+      const share = [["Доля ударов команды", pct(mine.length, team_.length)], ["Доля xG команды", pct(sum(mine), sum(team_))],
+        ["Участие в ударах (удар или пас)", pct(mine.length + made.length, team_.length)]];
+      const mins = n(p.minutes), per = (v) => ((v * 90) / mins).toFixed(2);
+      const p90 = mins >= 20 ? [["xG", per(xg)], ["xA", per(xa)], ["Удары", per(sh)], ["Фолы", per(n(s.foulsCommitted))], ["Фолов на нём", per(n(s.foulsSuffered))]] : [];
       const rest = Object.keys(s).filter((k) => !known.includes(k) && typeof s[k] === "number").map((k) => [k, s[k]]);
       const sec = (h, arr) => arr.length ? `<div class="qpm-h">${h}</div><div class="qpm-l">${arr.map(([k, v]) => T(k, v)).join("")}</div>` : "";
       const shots = evs.filter((x) => +x.player_id === pid && x.raw?.x != null);
@@ -96,7 +120,7 @@
           <div class="qpm-av"><img src="${headshot(p.player_id)}" alt="" onerror="__phErr(this,'${p.player_id}')">${p.rating ? `<span class="qpm-rt ${ratingCls(p.rating)}">${Number(p.rating).toFixed(1)}</span>` : ""}</div>
           <div class="qpm-nm">${esc(p.player?.name || "")}</div><div class="qpm-tm">${esc(team?.name || "")} · ${p.raw?.starter ? "Стартовый состав" : "Запас"}</div>
           <div class="qpm-meta"><div><b>${esc(p.raw?.abbr || p.raw?.pos || "–")}</b><span>Позиция</span></div><div><b>${esc(p.raw?.jersey || "–")}</b><span>Номер</span></div><div><b>${p.minutes ?? 0}'</b><span>Минуты</span></div>${p.raw?.inM != null ? `<div><b>${p.raw.inM}'</b><span>Вышел</span></div>` : ""}${p.raw?.outM != null ? `<div><b>${p.raw.outM}'</b><span>Заменён</span></div>` : ""}</div></div>
-        <div class="qpm-bd"><div>${sec("Атака", att)}${sec("Вратарь", gkr)}${sec("Дисциплина", dis)}${sec("Прочее", rest)}</div><div class="qpm-mp">${shotSvg}</div></div>
+        <div class="qpm-bd"><div>${sec("Атака", att)}${sec("Вратарь", gkr)}${sec("Удары подробно", shd)}${sec("Созидание", cre)}${sec("Вклад в команду", share)}${sec("В пересчёте на 90 минут", p90)}${sec("Дисциплина", dis)}${sec("Прочее", rest)}</div><div class="qpm-mp">${shotSvg}</div></div>
         <div class="qpm-ft"><a href="#/player/${p.player_id}">Профиль игрока</a></div></div>`;
       const close = () => { w.remove(); document.removeEventListener("keydown", esc2); };
       const esc2 = (ev) => { if (ev.key === "Escape") close(); };
